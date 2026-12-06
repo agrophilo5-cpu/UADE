@@ -38,3 +38,7 @@ pre.math-raw{padding:.5rem .8rem;overflow-x:auto}
 .kartu-nomor{font-size:.8rem;color:var(--mut);text-transform:uppercase}.kartu-judul{flex:1;margin:0;font-size:1.15rem;min-width:8rem}
 .salin-wadah{display:inline-flex;gap:.5rem;align-items:center}
 .url-salin{font:.8rem/1.4 ui-monospace,monospace;color:var(--mut);user-select:all;margin:.2rem 0}
+.video-layar{position:relative}
+.video-gambar{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video-layar iframe{position:relative}
+.video-buka{position:relative}.video-layar:has(.video-gambar) .video-buka{background:rgba(0,0,0,.45);color:#fff}.video-layar:has(.video-gambar) .video-buka .redup{color:#eee}
