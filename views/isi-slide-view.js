@@ -29,6 +29,7 @@
         var w = el('div', 'blok blok-' + b.jenis); w.setAttribute('data-i', b.i); w.appendChild(node); U.Rumus.laporkan(w, b);
         if (b.jenis === 'gambar') {
           var url = def.salin(b).text; w.appendChild(el('p', 'url-salin', url));
+          if (/\.(webp|avif|svg)(\?|#|$)/i.test(url)) w.appendChild(el('p', 'peringatan', 'Google Slides menolak format gambar ini; pakai .png atau .jpg.'));
           if (LOKAL.test(url)) w.appendChild(el('p', 'peringatan', 'URL gambar ini hanya terbuka di komputer/jaringan ini; Google Slides tidak dapat mengambilnya. Terbitkan di GitHub Pages.'));
         }
         isi.appendChild(w);
