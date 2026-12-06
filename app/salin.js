@@ -5,9 +5,9 @@
   function e(tag, teks) { var n = document.createElement(tag); if (teks !== undefined) n.textContent = teks; return n; }
   var S = U.Salin = {
     el: e,
-    // Markdown inline -> teks polos; $rumus$ tetap LaTeX mentah
+    // Markdown inline -> teks polos; $rumus$ menjadi LaTeX mentah tanpa tanda $ (sama seperti rumus blok)
     polos: function (s) {
-      return (function walk(tk) { return tk.map(function (x) { return x.c ? walk(x.c) : x.v; }).join(''); })(U.Inline.tokens(String(s)));
+      return (function walk(tk) { return tk.map(function (x) { return x.t === 'math' ? x.v.slice(1, -1) : x.c ? walk(x.c) : x.v; }).join(''); })(U.Inline.tokens(String(s)));
     },
     // satu <p> per baris teks
     baris: function (lines) { return { text: lines.join('\n'), html: lines.map(function (l) { return e('p', l).outerHTML; }).join('') }; },
