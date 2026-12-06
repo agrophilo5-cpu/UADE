@@ -27,14 +27,19 @@
     } });
 })();
 
-/* Dokumen (Bab 6.5): tidak ada permintaan ke server YouTube (termasuk gambar mini) sebelum tombol ditekan.
-   Judul + tautan selalu ada di DOM sebagai informasi video untuk PDF (print.css dikerjakan di Tahap 6). */
+/* Dokumen (Bab 6.5): iframe YouTube hanya dibuat setelah tombol ditekan. Gambar mini (Tahap 6, disetujui pemilik) hanya <img>
+   dari i.ytimg.com tanpa API key; bila gagal dimuat, gambar dihapus diam-diam. Judul + tautan selalu ada di DOM untuk PDF. */
 UADE.videoInfo = function (b) {
   return { judul: b.judul || 'Video YouTube', url: 'https://youtu.be/' + b.youtubeId,
-    embed: 'https://www.youtube-nocookie.com/embed/' + b.youtubeId };
+    embed: 'https://www.youtube-nocookie.com/embed/' + b.youtubeId,
+    gambar: 'https://i.ytimg.com/vi/' + b.youtubeId + '/hqdefault.jpg' };
 };
 UADE.getBlock('video').dokumen = function (b) {
   var el = UADE.el, v = UADE.videoInfo(b), box = el('div', 'video'), layar = el('div', 'video-layar');
+  // tidak lazy: gambar lazy yang belum digulir ke layar tidak ikut tercetak
+  var img = el('img', 'video-gambar'); img.alt = ''; img.loading = 'eager'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+  img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
+  img.src = v.gambar; layar.appendChild(img);
   var btn = el('button', 'video-buka'); btn.type = 'button'; btn.setAttribute('aria-label', 'Putar video: ' + v.judul);
   btn.appendChild(el('span', 'video-ikon', '\u25B6')); btn.appendChild(el('strong', null, v.judul));
   btn.appendChild(el('span', 'redup', 'Klik untuk memuat video dari YouTube'));
@@ -43,7 +48,7 @@ UADE.getBlock('video').dokumen = function (b) {
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
     f.referrerPolicy = 'strict-origin-when-cross-origin'; // pemutar YouTube memerlukan referrer asal
     f.src = v.embed + '?autoplay=1';
-    layar.replaceChild(f, btn); f.focus();
+    layar.removeChild(btn); layar.appendChild(f); f.focus();
   };
   layar.appendChild(btn); box.appendChild(layar);
   var info = el('p', 'video-info'), a = el('a', 'tautan-luar', v.url); a.href = v.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
