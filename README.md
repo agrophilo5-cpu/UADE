@@ -99,7 +99,7 @@ Contoh server lokal tanpa Python: ekstensi "Live Server" di VS Code, atau server
 ---
 # Tahap 5 - Isi Slide
 
-**Status: kode selesai; uji tempel ke Google Slides BELUM dilakukan. Tahap ini belum boleh ditutup sebelum tabel di bawah terisi (Lampiran B-B).**
+**Status: uji tempel putaran 1 selesai (lihat bagian perbaikan); uji ulang perbaikan belum dilakukan. Tahap ini belum boleh ditutup sebelum tabel di bawah terisi (Lampiran B-B).**
 
 ## Yang dikerjakan
 - Tampilan `#/id-materi/isi-slide`: satu kartu per slide dari penanda `slide-baru`; blok sebelum penanda pertama masuk kartu Pembuka; `{"slide": false}` tidak masuk; `{"dokumen": false}` tetap masuk.
@@ -109,12 +109,12 @@ Contoh server lokal tanpa Python: ekstensi "Live Server" di VS Code, atau server
 ## Aturan salin yang dipakai
 | Blok | Disalin |
 |---|---|
-| judul, subjudul, paragraf, catatan | teks polos tanpa penanda Markdown; `$rumus$` inline tetap LaTeX mentah |
+| judul, subjudul, paragraf, catatan | teks polos tanpa penanda Markdown; rumus inline `$...$` menjadi LaTeX mentah tanpa tanda `$` |
 | kutipan | teks, lalu baris sumber bila ada |
 | daftar | satu baris per poin, tanpa tanda poin atau nomor |
 | tabel | tabel HTML; cadangan teks berpemisah tab |
 | rumus | LaTeX mentah |
-| gambar | URL lengkap dari `BASE_URL` |
+| gambar | URL lengkap dari `BASE_URL`; harus `.png` atau `.jpg` (Google Slides menolak `.webp`) |
 | video | `https://youtu.be/ID` |
 | tautan | `teks - url` |
 | pemisah | tidak disalin |
@@ -129,13 +129,20 @@ URL gambar hanya bisa diuji bila situs dapat diakses publik (misalnya GitHub Pag
 
 | No | Konten | Langkah | Harapan | Hasil (perangkat, browser, tanggal) |
 |---|---|---|---|---|
-| 1 | Judul dan paragraf | Slide 1 > Salin, tempel di kotak teks | teks tanpa `**`; rumus tampil `$...$` | BELUM DIUJI |
-| 2 | Daftar poin | Slide 2 > Salin, tempel di kotak isi | satu poin per baris | BELUM DIUJI |
-| 3 | Tabel | Slide 3 > Salin, tempel di kanvas (tidak di dalam kotak teks) | catat: menjadi tabel atau teks | BELUM DIUJI |
-| 4 | Rumus (LaTeX mentah) | Slide 3 > Salin | `ax^2 + bx + c = 0` utuh | BELUM DIUJI |
-| 5 | URL gambar | salin URL di bawah gambar; Sisipkan > Gambar > Dengan URL | gambar masuk | BELUM DIUJI |
-| 6 | Tautan video | salin tautan; Sisipkan > Video > tempel URL | video masuk | BELUM DIUJI |
-| 7 | Salin semua | tombol Salin semua | semua kartu tertempel berurutan | BELUM DIUJI |
+| 1 | Judul dan paragraf | Slide 1 > Salin, tempel di kotak teks | teks tanpa `**`; rumus inline tanpa `$` | LULUS putaran 1 (kecuali `$` pada rumus inline); uji ulang |
+| 2 | Daftar poin | Slide 2 > Salin, tempel di kotak isi | satu poin per baris | LULUS putaran 1 |
+| 3 | Tabel | Slide 3 > Salin, tempel di kanvas (tidak di dalam kotak teks) | catat: menjadi tabel atau teks | LULUS putaran 1 |
+| 4 | Rumus (LaTeX mentah) | Slide 3 > Salin | `ax^2 + bx + c = 0` utuh | LULUS putaran 1 |
+| 5 | URL gambar | salin URL di bawah gambar; Sisipkan > Gambar > Dengan URL | gambar masuk | GAGAL putaran 1 (.webp); uji ulang dengan .png |
+| 6 | Tautan video | salin tautan; Sisipkan > Video > tempel URL | video masuk | LULUS putaran 1 |
+| 7 | Salin semua | tombol Salin semua | semua kartu tertempel berurutan | uji ulang |
+
+## Perbaikan setelah uji tempel pertama (2026-12-06)
+Hasil uji pemilik di Google Slides asli + GitHub Pages: LULUS untuk tabel (menjadi tabel), daftar (baris teks, poin diaktifkan manual), rumus blok, dan tautan video (Insert > Video > By URL, bisa diputar). Perbaikan:
+1. Rumus inline disalin tanpa `$` (sebelumnya `adalah $ax^2 + bx + c = 0$`).
+2. URL gambar GAGAL karena `.webp`: gambar contoh diganti `assets/images/parabola.png` (berkas `.webp` dihapus); kartu memberi peringatan bila URL gambar `.webp`, `.avif`, atau `.svg`.
+3. Judul ganda: subjudul "Pengertian" dan "Bentuk Umum" diberi `{"slide": false}` (BUKAN dihapus, karena menghapusnya menggeser kode lokasi dan merusak alamat `matematika-001#B2` di `istilah.json`, serta menghilangkan judul bagian di Dokumen). Hasil salin sama: judul hanya sekali.
+Uji ulang oleh pemilik: rumus inline, URL gambar `.png`, dan judul tidak ganda. Status Tahap 5 tetap BELUM LULUS sampai itu berhasil.
 
 ## Perbaikan kecil
 - Parser Markdown (sejak Tahap 2): `**tebal *miring***` kini terbaca benar; sebelumnya satu tanda `*` tersisa.
