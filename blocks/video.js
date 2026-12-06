@@ -37,19 +37,26 @@ UADE.videoInfo = function (b) {
 UADE.getBlock('video').dokumen = function (b) {
   var el = UADE.el, v = UADE.videoInfo(b), box = el('div', 'video'), layar = el('div', 'video-layar');
   // tidak lazy: gambar lazy yang belum digulir ke layar tidak ikut tercetak
-  var img = el('img', 'video-gambar'); img.alt = ''; img.loading = 'eager'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+  // tata letak penting dipasang inline agar tetap benar walau content.css lama (gambar menumpuk di bawah tombol)
+  layar.style.position = 'relative';
+  var img = el('img', 'video-gambar'); img.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover'; img.alt = ''; img.loading = 'eager'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
   img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
   img.src = v.gambar; layar.appendChild(img);
   var btn = el('button', 'video-buka'); btn.type = 'button'; btn.setAttribute('aria-label', 'Putar video: ' + v.judul);
   btn.appendChild(el('span', 'video-ikon', '\u25B6')); btn.appendChild(el('strong', null, v.judul));
   btn.appendChild(el('span', 'redup', 'Klik untuk memuat video dari YouTube'));
-  btn.onclick = function () {
+  btn.style.position = 'relative';
+  var dimuat = false;
+  var putar = function () {
+    if (dimuat) return; dimuat = true; // satu iframe saja, dari klik gambar mini maupun tombol
     var f = el('iframe'); f.title = v.judul;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
     f.referrerPolicy = 'strict-origin-when-cross-origin'; // pemutar YouTube memerlukan referrer asal
     f.src = v.embed + '?autoplay=1';
-    layar.removeChild(btn); layar.appendChild(f); f.focus();
+    layar.removeChild(btn); layar.style.cursor = ''; layar.appendChild(f); f.focus();
   };
+  btn.onclick = putar;
+  layar.style.cursor = 'pointer'; layar.onclick = putar; // klik di mana pun pada gambar mini juga memutar
   layar.appendChild(btn); box.appendChild(layar);
   var info = el('p', 'video-info'), a = el('a', 'tautan-luar', v.url); a.href = v.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
   info.appendChild(el('span', 'video-judul', v.judul)); info.appendChild(document.createTextNode(' - ')); info.appendChild(a);
