@@ -154,3 +154,14 @@ Uji ulang oleh pemilik: rumus inline, URL gambar `.png`, dan judul tidak ganda. 
 ## Belum dikerjakan
 - `print.css`, gambar mini (Tahap 6); pengaturan ukuran huruf (utang Tahap 7).
 - Bab VIII menyebut Pratinjau menampilkan hasil dalam tampilan Dokumen dan Isi Slide; Pratinjau masih validasi + Document Model dan belum dijadwalkan di tahap mana pun.
+Sekarang semua sudah LULUS
+✅ Baris 1 Navigasi hilang
+✅ Baris 2 Kode lokasi hilang
+✅ Baris 3 Rumus panjang pindah baris, tidak terpotong
+✅ Baris 4 Rumus inline utuh
+✅ Baris 5 Tabel sesuai sumber, hanya a dan b
+✅ Baris 6 Gambar parabola utuh
+✅ Baris 7 Video sebelum ditekan — gambar mini muncul tanpa scroll
+✅ Baris 8 Video sesudah ditekan — pemutar hilang, gambar mini tetap ada
+✅ Baris 9 Isi Slide bersih
+✅ Baris 10 Huruf terbaca
