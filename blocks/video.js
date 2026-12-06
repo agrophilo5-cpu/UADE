@@ -1,0 +1,53 @@
+/* video: ID 11 karakter [A-Za-z0-9_-] atau tautan YouTube; dinormalkan menjadi ID */
+(function () {
+  var RE = /^[A-Za-z0-9_-]{11}$/;
+  function extract(s) {
+    s = String(s).trim();
+    if (RE.test(s)) return s;
+    try {
+      var u = new URL(s), h = u.hostname.replace(/^(www|m)\./, ''), id = null;
+      if (h === 'youtu.be') id = u.pathname.slice(1).split('/')[0];
+      else if (h === 'youtube.com' || h === 'youtube-nocookie.com') {
+        id = u.searchParams.get('v') || ((u.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/) || [])[1]);
+      }
+      if (id && RE.test(id)) return id;
+    } catch (e) {}
+    return null;
+  }
+  UADE.registerBlock({ jenis: 'video', konten: true,
+    normalize: function (isi, err) {
+      var H = UADE.H;
+      if (typeof isi !== 'string' && !H.isObj(isi)) { err.push('isi harus berupa ID/tautan YouTube atau objek {youtubeId, judul}'); return {}; }
+      var o = typeof isi === 'string' ? { youtubeId: isi } : H.pick(isi, ['youtubeId', 'judul'], ['youtubeId'], err);
+      var out = {};
+      var id = typeof o.youtubeId === 'string' ? extract(o.youtubeId) : null;
+      if (id) out.youtubeId = id; else err.push('ID YouTube tidak valid (harus 11 karakter huruf, angka, _ atau -, atau tautan YouTube yang benar)');
+      if ('judul' in o) out.judul = H.text(o.judul, 'judul', err);
+      return out;
+    } });
+})();
+
+/* Dokumen (Bab 6.5): tidak ada permintaan ke server YouTube (termasuk gambar mini) sebelum tombol ditekan.
+   Judul + tautan selalu ada di DOM sebagai informasi video untuk PDF (print.css dikerjakan di Tahap 6). */
+UADE.videoInfo = function (b) {
+  return { judul: b.judul || 'Video YouTube', url: 'https://youtu.be/' + b.youtubeId,
+    embed: 'https://www.youtube-nocookie.com/embed/' + b.youtubeId };
+};
+UADE.getBlock('video').dokumen = function (b) {
+  var el = UADE.el, v = UADE.videoInfo(b), box = el('div', 'video'), layar = el('div', 'video-layar');
+  var btn = el('button', 'video-buka'); btn.type = 'button'; btn.setAttribute('aria-label', 'Putar video: ' + v.judul);
+  btn.appendChild(el('span', 'video-ikon', '\u25B6')); btn.appendChild(el('strong', null, v.judul));
+  btn.appendChild(el('span', 'redup', 'Klik untuk memuat video dari YouTube'));
+  btn.onclick = function () {
+    var f = el('iframe'); f.title = v.judul;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin'; // pemutar YouTube memerlukan referrer asal
+    f.src = v.embed + '?autoplay=1';
+    layar.replaceChild(f, btn); f.focus();
+  };
+  layar.appendChild(btn); box.appendChild(layar);
+  var info = el('p', 'video-info'), a = el('a', 'tautan-luar', v.url); a.href = v.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  info.appendChild(el('span', 'video-judul', v.judul)); info.appendChild(document.createTextNode(' - ')); info.appendChild(a);
+  box.appendChild(info); return box;
+};
+UADE.getBlock('video').salin = function (b) { return UADE.Salin.baris([UADE.videoInfo(b).url]); };
