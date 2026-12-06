@@ -28,6 +28,8 @@ th, td { overflow-wrap: anywhere; }
 .katex-display > .katex { white-space: normal !important; max-width: 100%; }
 .katex-display > .katex > .katex-html { display: block; text-align: center; }
 .katex { white-space: normal; overflow-wrap: normal; }
+/* Pengaman: pecahan/akar/pangkat tidak boleh terbelah */
+.katex .mfrac, .katex .sqrt, .katex .mfrac .vlist, .katex .sqrt .vlist, .katex .msupsub, .katex .accent { white-space: nowrap !important; }
 .math-gagal, pre { white-space: pre-wrap !important; overflow-wrap: anywhere; }
 
 /* video: iframe tidak tercetak; gambar mini + judul + tautan youtu.be tercetak */
