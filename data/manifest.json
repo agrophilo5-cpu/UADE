@@ -24,6 +24,18 @@
       "file": "data/geometri-001.json",
       "versiSkema": "1.0",
       "rev": 1
+    },
+    {
+      "id": "silsilah-001",
+      "judul": "Silsilah Keluarga Guru Jege",
+      "kategori": "Keluarga",
+      "tag": [
+        "keluarga",
+        "silsilah"
+      ],
+      "file": "data/silsilah-001.json",
+      "versiSkema": "1.0",
+      "rev": 1
     }
   ],
   "istilah": {
