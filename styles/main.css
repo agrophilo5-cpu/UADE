@@ -1,7 +1,7 @@
 :root{--bg:#fff;--fg:#1d2330;--mut:#5b6475;--bd:#d6dbe4;--ac:#1a56c4;--bad:#b3261e;--warn:#8a5a00;--code:#f3f5f9;--sorot:#fff2b3}
 @media(prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e6e9ef;--mut:#9aa3b2;--bd:#2c3240;--ac:#7fb0ff;--bad:#ff8a80;--warn:#ffcf70;--code:#1d222c;--sorot:#4a4210}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--ac)}
 .atas{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;padding:.6rem 1rem;border-bottom:1px solid var(--bd)}
 .atas nav{display:flex;gap:1rem;flex:1}.nama{font-size:1.1rem}
@@ -20,3 +20,7 @@ button{cursor:pointer}
 .tabel-isi{border-collapse:collapse;width:100%;font-size:.92rem}.tabel-isi th,.tabel-isi td{border:1px solid var(--bd);padding:.35rem .55rem;text-align:left;vertical-align:top}
 .tabel-isi tr.grup{background:var(--code);font-weight:600}.tabel-isi .lipat{padding:0 .4rem;margin-right:.4rem}
 .baris-peringatan{background:var(--sorot)}
+
+/* Ukuran huruf (Bab 8.2): hanya layar; cetak tetap memakai print.css */
+.huruf{display:flex;gap:.3rem;align-items:center}.huruf button{padding:.15rem .6rem;min-width:2.4rem}.huruf button:disabled{opacity:.45;cursor:default}.huruf-nilai{font-size:.8rem;min-width:2.6rem}
+@media screen{:root[data-huruf="85"]{font-size:85%}:root[data-huruf="115"]{font-size:115%}:root[data-huruf="130"]{font-size:130%}:root[data-huruf="150"]{font-size:150%}}
