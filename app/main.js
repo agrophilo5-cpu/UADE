@@ -24,7 +24,7 @@
   function kepala(rec, aktif) {
     var d = el('div', 'kepala-materi'), t = el('nav', 'tab');
     [['dokumen', 'Dokumen'], ['isi-slide', 'Isi Slide'], ['daftar-isi', 'Daftar Isi']].forEach(function (x) { var a = el('a', x[0] === aktif ? 'aktif' : null, x[1]); a.href = '#/' + rec.entry.id + '/' + x[0]; t.appendChild(a); });
-    d.appendChild(el('span', 'redup', rec.entry.kategori)); d.appendChild(t); return d;
+    d.appendChild(el('span', 'redup', rec.entry.kategori)); d.appendChild(t); d.appendChild(U.Huruf.widget()); return d;
   }
   async function route(r) {
     var my = ++token;
