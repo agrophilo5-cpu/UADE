@@ -99,7 +99,7 @@ Contoh server lokal tanpa Python: ekstensi "Live Server" di VS Code, atau server
 ---
 # Tahap 5 - Isi Slide
 
-**Status: uji tempel putaran 1 selesai (lihat bagian perbaikan); uji ulang perbaikan belum dilakukan. Tahap ini belum boleh ditutup sebelum tabel di bawah terisi (Lampiran B-B).**
+**Status: LULUS (dinyatakan pemilik 2026-12-06 setelah uji ulang di Google Slides + GitHub Pages). Catatan: sempat muncul peringatan Blok 9 "KaTeX tidak termuat" di GitHub Pages; penyebabnya unggahan `vendor/katex/katex.min.js` yang gagal, bukan kode atau data. Setelah diunggah ulang (KaTeX 0.19.1) peringatan hilang.**
 
 ## Yang dikerjakan
 - Tampilan `#/id-materi/isi-slide`: satu kartu per slide dari penanda `slide-baru`; blok sebelum penanda pertama masuk kartu Pembuka; `{"slide": false}` tidak masuk; `{"dokumen": false}` tetap masuk.
@@ -154,14 +154,75 @@ Uji ulang oleh pemilik: rumus inline, URL gambar `.png`, dan judul tidak ganda. 
 ## Belum dikerjakan
 - `print.css`, gambar mini (Tahap 6); pengaturan ukuran huruf (utang Tahap 7).
 - Bab VIII menyebut Pratinjau menampilkan hasil dalam tampilan Dokumen dan Isi Slide; Pratinjau masih validasi + Document Model dan belum dijadwalkan di tahap mana pun.
-Sekarang semua sudah LULUS
-✅ Baris 1 Navigasi hilang
-✅ Baris 2 Kode lokasi hilang
-✅ Baris 3 Rumus panjang pindah baris, tidak terpotong
-✅ Baris 4 Rumus inline utuh
-✅ Baris 5 Tabel sesuai sumber, hanya a dan b
-✅ Baris 6 Gambar parabola utuh
-✅ Baris 7 Video sebelum ditekan — gambar mini muncul tanpa scroll
-✅ Baris 8 Video sesudah ditekan — pemutar hilang, gambar mini tetap ada
-✅ Baris 9 Isi Slide bersih
-✅ Baris 10 Huruf terbaca
+
+
+---
+# Tahap 6 - PDF (cetak)
+
+Status: **LULUS** (dinyatakan pemilik 7 Des 2026; baris 11 peramban selain Chromium belum diuji).
+
+**Status: kode selesai; uji cetak oleh pemilik belum diisi. Tahap ini belum LULUS sebelum tabel uji di bawah terisi.**
+
+## Yang dikerjakan
+- `styles/print.css`, dimuat dengan `media="print"` di `index.html`. PDF tetap dibuat lewat Ctrl+P / Simpan sebagai PDF; tidak ada mesin PDF.
+- Tidak tercetak: navigasi, tab, tombol Salin, tombol Salin LaTeX, tombol video, pesan status, peringatan URL, dan kode lokasi di margin.
+- Kertas A4, margin 18 mm / 16 mm. Judul tidak ditinggal di akhir halaman; tabel (baris tidak dipotong), gambar, rumus blok, kutipan, catatan, dan video tidak terpotong antarhalaman. Kartu Isi Slide dijaga utuh bila muat satu halaman.
+- Rumus blok panjang pindah baris di operator (tidak terpotong di tepi kanan). Tabel dan gambar selalu muat lebar halaman.
+- Video: iframe tidak pernah tercetak. Tercetak: gambar mini + judul + tautan `https://youtu.be/ID`.
+- Gambar mini (disetujui pemilik): `<img>` dari `https://i.ytimg.com/vi/ID/hqdefault.jpg`, tanpa API key, tanpa referrer, **tidak lazy** (`loading="eager"`): gambar lazy yang belum digulir ke layar tidak ikut tercetak. Konsekuensinya semua gambar mini di satu materi diminta saat halaman dibuka. Bila gagal dimuat, gambar dihapus diam-diam; judul dan tautan tetap. Iframe YouTube tetap hanya dibuat setelah tombol ditekan.
+- **Perubahan terhadap Tahap 3:** halaman kini meminta satu gambar ke server i.ytimg.com (Google) saat video tampil di layar, sebelum tombol ditekan. Ini keputusan pemilik; pemutar tetap tidak dimuat sebelum tombol ditekan.
+- Uji: `tests/cases6.js`; uji cetak otomatis (emulasi cetak A4 + PDF) ada di arsip bukti.
+
+## Batasan yang diketahui
+- Rumus tanpa titik pindah baris (mis. satu `\overline{...}` yang sangat panjang, atau matriks yang lebar) tidak dapat dipecah dan bisa melebihi tepi kanan. Pecah rumus menjadi beberapa blok `rumus`.
+- Tabel dengan banyak kolom tetap muat halaman, tetapi sel menjadi sempit dan teks turun banyak baris.
+- Pengujian otomatis hanya di Chromium. Gambar mini diuji dengan gambar pengganti karena lingkungan uji tidak dapat menjangkau YouTube; gambar asli dari YouTube belum terverifikasi di sana.
+- Ukuran huruf pada cetak tetap 11 pt; pengaturan ukuran huruf (Bab 8.2) adalah utang Tahap 7.
+
+## Uji cetak oleh pemilik (diisi pemilik)
+Buka materi, tekan Ctrl+P, tujuan "Simpan sebagai PDF", kertas A4, aktifkan "Grafik latar belakang". Ulangi untuk tampilan Dokumen dan Isi Slide.
+
+| No | Cek | Harapan | Hasil (perangkat, browser, tanggal) |
+|---|---|---|---|
+| 1 | Navigasi, tab, tombol | tidak ada yang tercetak | BELUM DIUJI |
+| 2 | Kode lokasi di margin | tidak tercetak | BELUM DIUJI |
+| 3 | Rumus blok panjang | pindah baris, tidak terpotong | BELUM DIUJI |
+| 4 | Rumus inline | tampil, tidak terpotong | BELUM DIUJI |
+| 5 | Tabel | tidak terpotong di tepi kanan/antarhalaman | BELUM DIUJI |
+| 6 | Gambar | utuh, tidak terpotong | BELUM DIUJI |
+| 7 | Video | gambar mini + judul + tautan youtu.be; tanpa pemutar | BELUM DIUJI |
+| 8 | Video setelah tombol ditekan lalu cetak | sama seperti baris 7 | BELUM DIUJI |
+| 9 | Isi Slide | kartu rapi, tanpa tombol | BELUM DIUJI |
+| 10 | Ukuran huruf terbaca | layak untuk dibaca | BELUM DIUJI |
+| 11 | Peramban lain (Safari/Firefox) | catat bila berbeda | BELUM DIUJI |
+
+## Belum dikerjakan
+- Lihat Tahap 7 di bawah.
+
+
+# Tahap 7 - Penyelesaian (sedang dikerjakan, BELUM LULUS)
+Verifikasi HP oleh pemilik sudah LULUS (Dokumen, Isi Slide, Salin, rumus, gambar, video di HP asli). Dua sisa pekerjaan:
+
+## 1. Pengaturan ukuran huruf (Bab 8.2)
+- Tombol `A-` / `A` / `A+` di kepala materi (Dokumen, Isi Slide, Daftar Isi). Lima tingkat: 85, 100, 115, 130, 150 persen; `A` mengembalikan ke 100.
+- File baru `app/huruf.js` (`UADE.Huruf`). Memasang `data-huruf` pada `<html>`; seluruh ukuran memakai `rem`, jadi teks, rumus KaTeX, tabel, dan kartu ikut berubah. `body` kini `1rem` (dulu `16px`, hasil sama pada 100 persen).
+- Pilihan disimpan di `localStorage` (kunci `uade.huruf`); bila penyimpanan tidak tersedia, berlaku sampai halaman ditutup.
+- **Tidak memengaruhi cetak**: aturan ukuran hanya di `@media screen` (main.css), tombol disembunyikan di `print.css`, cetak tetap 11pt. Terukur: PDF dengan huruf 150 persen dan 100 persen identik (2 halaman, teks sama).
+- Tidak ada gulir horizontal pada 130 persen (1100 px) maupun 150 persen (HP 390 px) di Chromium.
+- Uji: `tests/cases7.js` (2 uji), `tests/test.html` kini 84 dari 84.
+
+## 2. Sinkron blueprint (`Blueprint_uade_v_1_3.txt`)
+- C.1: huruf `P` dilewati pada kode subjudul (A sampai O, lalu Q); `P` hanya untuk pembuka.
+- Bab 4.2 (tabel skema): `alt` gambar bentuk ringkas ditulis di opsi; pada bentuk objek di dalam objek.
+- Hanya dua perubahan itu; bagian lain tidak disentuh (akhir baris CRLF dipertahankan).
+
+## Uji oleh pemilik (diisi pemilik)
+| # | Uji | Hasil |
+|---|-----|-------|
+| 1 | Tombol A+ / A- mengubah ukuran di Dokumen dan Isi Slide | BELUM DIUJI |
+| 2 | Pilihan bertahan setelah muat ulang | BELUM DIUJI |
+| 3 | Cetak (Ctrl+P) pada huruf besar: tampilan sama seperti huruf normal | BELUM DIUJI |
+| 4 | HP: tombol terjangkau, tidak ada gulir horizontal pada huruf besar | BELUM DIUJI |
+
+## Masih tersisa di Tahap 7
+- Uji waktu publikasi GitHub Pages (Lampiran B-E butir 4), verifikasi kolom Dirujuk dari di situs sungguhan, uji peramban selain Chromium. Hanya dikerjakan bila pemilik meminta.
