@@ -226,3 +226,4 @@ Verifikasi HP oleh pemilik sudah LULUS (Dokumen, Isi Slide, Salin, rumus, gambar
 
 ## Masih tersisa di Tahap 7
 - Uji waktu publikasi GitHub Pages (Lampiran B-E butir 4), verifikasi kolom Dirujuk dari di situs sungguhan, uji peramban selain Chromium. Hanya dikerjakan bila pemilik meminta.
+- LULUS - laptop + HP, Chrome, 7 Des 2026
