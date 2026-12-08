@@ -1,0 +1,137 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarombo Siraja Batak</title>
+<style>
+:root{color-scheme:light}
+body{font-family:system-ui,Arial,sans-serif;margin:0;display:flex;min-height:100vh;background:#fff;color:#111}
+.kiri{flex:1;padding:20px}
+.kananUtama{width:340px;border-left:1px solid #ddd;padding:20px;background:#fafafa;position:sticky;top:0;height:100vh;overflow:auto}
+.togel{background:#eef3ff;border:1px solid #b9c6ff;border-radius:8px;padding:6px 10px;cursor:pointer;color:#111;font:inherit}
+.nama{background:none;border:none;cursor:pointer;color:#111;font:inherit;font-weight:600;padding:6px 4px}
+.nama:hover{text-decoration:underline}
+ul{list-style:none;padding-left:22px;border-left:2px solid #ddd;margin:6px 0}
+li{margin:8px 0}
+.anak{display:none}.buka>.anak{display:block}
+.kecil{color:#555;font-size:13px}
+.fotoKanan{width:100%;height:200px;background:#e5e5e5;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#555;text-align:center}
+#kotak{position:fixed;left:80px;top:80px;width:340px;max-height:80vh;background:#fff;border:2px solid #111;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;z-index:99}
+#kepala{background:#111;color:#fff;padding:10px 12px;cursor:move;display:flex;justify-content:space-between;align-items:center;user-select:none}
+#kepala button{background:#fff;border:none;border-radius:6px;padding:4px 8px;cursor:pointer}
+#isi{padding:14px;overflow:auto}
+.turunan button{display:block;width:100%;text-align:left;margin:4px 0;padding:8px;border:1px solid #ddd;border-radius:8px;background:#f7f7f7;cursor:pointer}
+@media print{.no-print{display:none!important}#kotak{display:none!important}.kananUtama{position:static;height:auto}}
+@media(max-width:700px){body{flex-direction:column}.kananUtama{width:auto;height:auto;position:static}}
+</style></head><body>
+<div class="kiri"><div id="jejakUtama" style="font-size:14px;color:#555;margin-bottom:8px;">Jejak: <b>Siraja Batak</b></div><div class="no-print" style="display:flex;gap:8px;margin-bottom:10px;"><button onclick="printPDF()" style="background:#111;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">🖨 Print ke PDF</button></div><h2 id="judulUtama">Tarombo Siraja Batak</h2><div id="pohon">Memuat data...</div></div>
+<div class="kananUtama"><div class="fotoKanan" id="fotoKiri">FOTO</div><h3 id="namaKiri">Klik nama di pohon</h3><p id="peranKiri" style="color:#555;">—</p><p id="cvKiri">—</p><div style="margin-top:14px;"><div>Catatan:</div><div id="catatanKiri" style="font-size:14px;min-height:40px;border:1px dashed #bbb;border-radius:8px;padding:8px;">— bisa diisi link atau keterangan lainnya —</div></div></div>
+<div id="kotak"><div id="kepala"><span id="judulKotak">—</span><span><button onclick="kecilkan()">—</button> <button onclick="tutup()">✕</button></span></div><div id="isi"></div></div>
+<script>
+let ANAK={}, INFO={}, FOTO={}, CATATAN={}, AKAR='Siraja Batak', RIWAYAT=[];
+function esc(s){return String(s).replace(/'/g,"\\'");}
+function bangunDariData(data){
+  ANAK={}; INFO={}; FOTO={}; CATATAN={};
+  data.orang.forEach(o=>{ ANAK[o.nama]=[]; INFO[o.nama]=o.peran||''; FOTO[o.nama]=o.foto||''; CATATAN[o.nama]=o.catatan||''; });
+  data.orang.forEach(o=>{ if(o.bapak && ANAK[o.bapak]) ANAK[o.bapak].push(o.nama); });
+  AKAR = data.orang.find(o=>!o.bapak)?.nama || 'Guru Jege';
+  document.getElementById('judulUtama').textContent='Silsilah '+AKAR;
+  document.title='Silsilah '+AKAR;
+  tampilkanPohon(AKAR);
+}
+function itemPohon(nama){
+  let anak=ANAK[nama]||[];
+  let label = nama===AKAR ? nama+' (Kakek)' : nama;
+  if(anak.length===0) return '<li>• <button class="nama" onclick="bukaKotak(\''+esc(nama)+'\')">'+nama+'</button></li>';
+  let isi = anak.map(c=>itemPohon(c)).join('');
+  let terbuka = nama===AKAR ? ' class="buka"' : '';
+  let panah = nama===AKAR ? '▼' : '▶';
+  return '<li'+terbuka+'><button class="togel" onclick="toggle(this)">'+panah+'</button> <button class="nama" onclick="bukaKotak(\''+esc(nama)+'\')">'+label+'</button><ul class="anak">'+isi+'</ul></li>';
+}
+function tampilkanPohon(akar){
+  document.getElementById('pohon').innerHTML='<ul>'+itemPohon(akar)+'</ul>';
+  document.getElementById('judulUtama').textContent='Silsilah '+akar;
+}
+function updateJejak(nama){
+  try{
+    let path=[]; let c=nama; while(c){ path.unshift(c); c=cariBapak(c); }
+    let ju=document.getElementById('jejakUtama');
+    if(ju){ ju.innerHTML='Jejak: '+path.map((j,i)=> i===path.length-1 ? '<b>'+j+'</b>' : '<a href="#" onclick="klikJejak(\''+esc(j)+'\');return false;">'+j+'</a>').join(' > '); }
+  }catch(e){}
+}
+function toggle(btn){
+  let li=btn.closest('li'); li.classList.toggle('buka'); let buka=li.classList.contains('buka'); btn.textContent=buka?'▼':'▶';
+  try{
+    let nb=li.querySelector(':scope > button.nama'); let nama=nb ? nb.textContent.replace(' (Kakek)','').trim() : '';
+    if(nama){ if(!buka){ nama=cariBapak(nama) || AKAR; } updateJejak(nama); }
+  }catch(e){}
+}
+function semuaTurunan(nama){let out=[];let stack=[...(ANAK[nama]||[])];while(stack.length){let x=stack.shift();out.push(x);stack.push(...(ANAK[x]||[]));}return out;}
+function bukaKotak(nama,dariDalam=false){
+  if(!dariDalam){RIWAYAT=[nama];}
+  let k=document.getElementById('kotak');k.style.display='flex';
+  document.getElementById('judulKotak').textContent=nama;
+  let turunan=semuaTurunan(nama);
+  let crumb=RIWAYAT.map((r,i)=> i===RIWAYAT.length-1 ? '<b>'+r+'</b>' : '<a href="#" onclick="lompat('+i+');return false;">'+r+'</a>').join(' > ');
+  let html='<p>'+crumb+'</p><div class="turunan">';
+  if(turunan.length===0) html+='<p>Tidak punya turunan.</p>';
+  turunan.forEach(t=>{html+='<button onclick="masuk(\''+esc(t)+'\')">'+t+'</button>';});
+  html+='</div>';
+  document.getElementById('isi').innerHTML=html;document.getElementById('isi').scrollTop=0;
+  document.getElementById('namaKiri').textContent=nama;
+  document.getElementById('peranKiri').textContent=INFO[nama]||'';
+  document.getElementById('cvKiri').textContent=(INFO[nama]||'')+' | Turunan: '+turunan.length+' orang.';
+  if(FOTO[nama]==='contoh'){document.getElementById('fotoKiri').innerHTML='FOTO '+nama+' — contoh';}
+  else if(FOTO[nama]){document.getElementById('fotoKiri').innerHTML='<img src="'+FOTO[nama]+'" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">';}
+  else {document.getElementById('fotoKiri').textContent='FOTO '+nama;}
+  document.getElementById('catatanKiri').textContent= CATATAN[nama] ? CATATAN[nama] : '— bisa diisi link atau keterangan lainnya untuk '+nama+' —';
+  updateJejak(nama);
+}
+function klikJejak(nama){ if(nama===AKAR){ kembaliAwal(); } else { bukaKotak(nama); } }
+function masuk(nama){RIWAYAT.push(nama);bukaKotak(nama,true); if((ANAK[nama]||[]).length===0){tampilkanSilsilahBapak(nama);}}
+function lompat(i){RIWAYAT=RIWAYAT.slice(0,i+1);bukaKotak(RIWAYAT[RIWAYAT.length-1],true);}
+function cariBapak(namaAnak){for(let k in ANAK){if((ANAK[k]||[]).includes(namaAnak)) return k;} return null;}
+function tampilkanSilsilahBapak(namaAnak){
+  let bapak=cariBapak(namaAnak); if(!bapak) return;
+  let anakBapak=ANAK[bapak]||[];
+  let jejak=[]; let cur=bapak; while(cur){ jejak.unshift(cur); cur=cariBapak(cur); }
+  let jejakHTML='Jejak: '+jejak.map((j,i)=> i===jejak.length-1 ? '<b>'+j+'</b>' : '<a href="#" onclick="kembaliAwal();return false;">'+j+'</a>').join(' > ');
+  let html='<div id="jejakUtama" style="font-size:14px;color:#555;margin-bottom:8px;">'+jejakHTML+'</div><h2>Silsilah '+bapak+'</h2><p class="kecil">Halaman utama sekarang silsilah Bapak dari '+namaAnak+' — siap print ke PDF tanpa kotak terbang.</p><div class="no-print" style="display:flex;gap:8px;margin-bottom:10px;"><button onclick="printPDF()" style="background:#111;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">🖨 Print ke PDF</button></div>';
+  html+='<ul><li class="buka"><button class="togel" onclick="toggle(this)">▼</button> <button class="nama" onclick="bukaKotak(\''+esc(bapak)+'\')">'+bapak+'</button><ul class="anak">';
+  anakBapak.forEach(a=>{
+    let cucu=ANAK[a]||[];
+    if(cucu.length>0){
+      html+='<li><button class="togel" onclick="toggle(this)">▶</button> <button class="nama" onclick="bukaKotak(\''+esc(a)+'\')">'+a+'</button><ul class="anak">';
+      cucu.forEach(c=>{html+='<li>• <button class="nama" onclick="bukaKotak(\''+esc(c)+'\')">'+c+'</button></li>';});
+      html+='</ul></li>';
+    } else { html+='<li>• <button class="nama" onclick="bukaKotak(\''+esc(a)+'\')">'+a+'</button></li>'; }
+  });
+  html+='</ul></li></ul>';
+  // Ganti isi kiri, tapi pertahankan jejak di atas: jejak sudah ada di html ini, jadi ganti .kiri seluruhnya lalu kembalikan jejakUtama
+  document.querySelector('.kiri').innerHTML=html;
+  // Setelah ganti .kiri, jejakUtama ada di dalam html baru — update lagi supaya klik jalan
+  document.getElementById('namaKiri').textContent=bapak;
+  document.getElementById('peranKiri').textContent=INFO[bapak]||'';
+  document.getElementById('cvKiri').textContent=(INFO[bapak]||'')+' | Anak: '+(ANAK[bapak]||[]).join(', ');
+  document.getElementById('fotoKiri').textContent='FOTO '+bapak;
+  document.getElementById('catatanKiri').textContent= CATATAN[bapak] ? CATATAN[bapak] : '— bisa diisi link atau keterangan lainnya untuk '+bapak+' —';
+}
+function kembaliAwal(){location.reload();}
+function printPDF(){
+  let judul=document.getElementById('namaKiri').textContent||'Silsilah';
+  let peran=document.getElementById('peranKiri').textContent||'';
+  let cv=document.getElementById('cvKiri').textContent||'';
+  let catatan=document.getElementById('catatanKiri').textContent||'';
+  let kiriHTML=document.querySelector('.kiri').innerHTML;
+  let tmp=document.createElement('div'); tmp.innerHTML=kiriHTML;
+  tmp.querySelectorAll('.no-print').forEach(e=>e.remove());
+  tmp.querySelectorAll('button.togel').forEach(e=>e.remove());
+  let w=window.open('','_blank');
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Print - '+judul+'</title><style>body{font-family:system-ui,Arial,sans-serif;padding:20px;color:#111}ul{list-style:none;padding-left:20px;border-left:2px solid #ddd}li{margin:6px 0}button{border:none;background:none;font:inherit;font-weight:600;padding:0}.foto{border:1px solid #ddd;padding:10px;border-radius:10px;margin-bottom:10px}</style></head><body><h1>'+judul+'</h1><div class="foto">FOTO '+judul+'</div><p>'+peran+'</p><p>'+cv+'</p>'+tmp.innerHTML+'<hr><p><b>Catatan:</b> '+catatan+'</p><script>window.onload=function(){window.print();}<\/script></body></html>');
+  w.document.close();
+}
+function tutup(){document.getElementById('kotak').style.display='none';}
+function kecilkan(){let isi=document.getElementById('isi');isi.style.display=isi.style.display==='none'?'block':'none';}
+let kotak=document.getElementById('kotak'),kepala=document.getElementById('kepala'),dx=0,dy=0,drag=false;
+kepala.addEventListener('mousedown',e=>{drag=true;dx=e.clientX-kotak.offsetLeft;dy=e.clientY-kotak.offsetTop;});
+document.addEventListener('mousemove',e=>{if(!drag)return;kotak.style.left=(e.clientX-dx)+'px';kotak.style.top=(e.clientY-dy)+'px';});
+document.addEventListener('mouseup',()=>drag=false);
+// Muat JSON — di GitHub Pages pakai file tarombo-data.json di folder yang sama
+fetch('tarombo-data.json').then(r=>r.json()).then(bangunDariData).catch(e=>{document.getElementById('pohon').textContent='Gagal memuat tarombo-data.json — pastikan file JSON ada di folder yang sama dengan HTML ini.';});
+</script></body></html>
