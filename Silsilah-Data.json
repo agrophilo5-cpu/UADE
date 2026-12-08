@@ -1,0 +1,138 @@
+{
+  "judul": "Silsilah Guru Jege",
+  "orang": [
+    {
+      "nama": "Guru Jege",
+      "bapak": null,
+      "peran": "Kakek — Sumber silsilah",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Idris",
+      "bapak": "Guru Jege",
+      "peran": "Anak Guru Jege",
+      "foto": "contoh",
+      "catatan": ""
+    },
+    {
+      "nama": "Koraden",
+      "bapak": "Guru Jege",
+      "peran": "Anak Guru Jege",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Museker",
+      "bapak": "Guru Jege",
+      "peran": "Anak Guru Jege",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ponggung",
+      "bapak": "Idris",
+      "peran": "Anak Idris",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Charles",
+      "bapak": "Idris",
+      "peran": "Anak Idris",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Eisen",
+      "bapak": "Idris",
+      "peran": "Anak Idris",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Pricen",
+      "bapak": "Koraden",
+      "peran": "Anak Koraden",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Liberti",
+      "bapak": "Koraden",
+      "peran": "Anak Koraden",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Mangasi",
+      "bapak": "Museker",
+      "peran": "Anak Museker",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Rudolf",
+      "bapak": "Museker",
+      "peran": "Anak Museker",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Victor",
+      "bapak": "Ponggung",
+      "peran": "Anak Ponggung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Petrus",
+      "bapak": "Ponggung",
+      "peran": "Anak Ponggung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Tamba",
+      "bapak": "Ponggung",
+      "peran": "Anak Ponggung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Rudi",
+      "bapak": "Ponggung",
+      "peran": "Anak Ponggung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Eve",
+      "bapak": "Ponggung",
+      "peran": "Anak Ponggung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Andre",
+      "bapak": "Victor",
+      "peran": "Anak Victor",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Calvin",
+      "bapak": "Victor",
+      "peran": "Anak Victor",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Maria",
+      "bapak": "Victor",
+      "peran": "Anak Victor",
+      "foto": "",
+      "catatan": ""
+    }
+  ]
+}
