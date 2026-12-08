@@ -1,0 +1,25 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Silsilah Guru Jege — Pohon + Flying Page</title>
+<style>
+:root{color-scheme:light} body{font-family:system-ui,Arial,sans-serif;margin:0;display:flex;min-height:100vh;background:#ffffff;color:#111111}
+.kiri{flex:1;padding:20px} .kanan{width:340px;border-left:1px solid #ddd;padding:20px;background:#fafafa;position:sticky;top:0;height:100vh;overflow:auto}
+button{font:inherit;background:#eef3ff;border:1px solid #b9c6ff;border-radius:8px;padding:6px 10px;cursor:pointer;color:#111} button:hover{background:#dbe6ff}
+ul{list-style:none;padding-left:20px;border-left:2px solid #ddd} li{margin:8px 0}
+.foto{width:100%;height:180px;background:#e5e5e5;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#555;text-align:center} .kecil{color:#555;font-size:13px}
+@media(max-width:700px){body{flex-direction:column} .kanan{width:auto;height:auto;position:static}}
+</style></head><body>
+<div class="kiri"><h2>Silsilah Guru Jege — Klik Nama</h2><p class="kecil">Klik nama → di kanan muncul flying page: Foto + Nama Lengkap + Sejarah / CV. Ini aplikasi silsilah terpisah, bukan UADE.</p>
+<ul><li><button onclick="show('Guru Jege','Guru Jege','Kakek — Sumber silsilah keluarga','Lahir — , Wafat — . Dikenal sebagai Guru Jege, awal silsilah keluarga ini. Ayah dari Idris, Koraden, Museker.')">Guru Jege</button><span class='kecil'> — Kakek</span><ul>
+<li><button onclick="show('Idris','Idris','Anak Guru Jege','Anak pertama Guru Jege. Ayah dari Ponggung, Charles, Eisen.')">Idris</button><ul>
+<li><button onclick="show('Ponggung','Ponggung','Anak Idris','Anak Idris. Ayah dari Victor, Petrus, Tamba, Rudi, Eve.')">Ponggung</button><ul>
+<li><button onclick="show('Victor','Victor','Anak Ponggung','Anak Ponggung. Ayah dari Andre, Calvin, Maria.')">Victor</button><ul><li><button onclick="show('Andre','Andre','Anak Victor','Anak Victor.')">Andre</button></li><li><button onclick="show('Calvin','Calvin','Anak Victor','Anak Victor.')">Calvin</button></li><li><button onclick="show('Maria','Maria','Anak Victor','Anak Victor.')">Maria</button></li></ul></li>
+<li><button onclick="show('Petrus','Petrus','Anak Ponggung','Anak Ponggung.')">Petrus</button></li><li><button onclick="show('Tamba','Tamba','Anak Ponggung','Anak Ponggung.')">Tamba</button></li><li><button onclick="show('Rudi','Rudi','Anak Ponggung','Anak Ponggung.')">Rudi</button></li><li><button onclick="show('Eve','Eve','Anak Ponggung','Anak Ponggung.')">Eve</button></li>
+</ul></li>
+<li><button onclick="show('Charles','Charles','Anak Idris','Anak Idris.')">Charles</button></li><li><button onclick="show('Eisen','Eisen','Anak Idris','Anak Idris.')">Eisen</button></li>
+</ul></li>
+<li><button onclick="show('Koraden','Koraden','Anak Guru Jege','Anak Guru Jege. Ayah dari Pricen, Liberti.')">Koraden</button><ul><li><button onclick="show('Pricen','Pricen','Anak Koraden','Anak Koraden.')">Pricen</button></li><li><button onclick="show('Liberti','Liberti','Anak Koraden','Anak Koraden.')">Liberti</button></li></ul></li>
+<li><button onclick="show('Museker','Museker','Anak Guru Jege','Anak Guru Jege. Ayah dari Mangasi, Rudolf.')">Museker</button><ul><li><button onclick="show('Mangasi','Mangasi','Anak Museker','Anak Museker.')">Mangasi</button></li><li><button onclick="show('Rudolf','Rudolf','Anak Museker','Anak Museker.')">Rudolf</button></li></ul></li>
+</ul></li></ul>
+</div>
+<div class="kanan" id="panel"><div class="foto">FOTO<br>(nanti diisi)</div><h3 id="nama">Klik nama di kiri</h3><p><b id="lengkap"></b></p><p id="cv"></p><p class="kecil">Isi flying page: Foto + Nama Lengkap + Sejarah Singkat / CV. Nanti foto dan CV diisi satu per satu.</p></div>
+<script>function show(nama,lengkap,peran,cv){document.getElementById('nama').textContent=nama;document.getElementById('lengkap').textContent=lengkap+' — '+peran;document.getElementById('cv').textContent=cv;}</script>
+</body></html>
