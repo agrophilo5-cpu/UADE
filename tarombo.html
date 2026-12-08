@@ -94,14 +94,14 @@ function tampilkanSilsilahBapak(namaAnak){
   let jejakHTML='Jejak: '+jejak.map((j,i)=> i===jejak.length-1 ? '<b>'+j+'</b>' : '<a href="#" onclick="kembaliAwal();return false;">'+j+'</a>').join(' > ');
   let html='<div id="jejakUtama" style="font-size:14px;color:#555;margin-bottom:8px;">'+jejakHTML+'</div><h2>Silsilah '+bapak+'</h2><p class="kecil">Halaman utama sekarang silsilah Bapak dari '+namaAnak+' — siap print ke PDF tanpa kotak terbang.</p><div class="no-print" style="display:flex;gap:8px;margin-bottom:10px;"><button onclick="printPDF()" style="background:#111;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">🖨 Print ke PDF</button></div>';
   html+='<ul><li class="buka"><button class="togel" onclick="toggle(this)">▼</button> <button class="nama" onclick="bukaKotak(\''+esc(bapak)+'\')">'+bapak+'</button><ul class="anak">';
-  anakBapak.forEach(a=>{
-    let cucu=ANAK[a]||[];
-    if(cucu.length>0){
-      html+='<li><button class="togel" onclick="toggle(this)">▶</button> <button class="nama" onclick="bukaKotak(\''+esc(a)+'\')">'+a+'</button><ul class="anak">';
-      cucu.forEach(c=>{html+='<li>• <button class="nama" onclick="bukaKotak(\''+esc(c)+'\')">'+c+'</button></li>';});
-      html+='</ul></li>';
-    } else { html+='<li>• <button class="nama" onclick="bukaKotak(\''+esc(a)+'\')">'+a+'</button></li>'; }
-  });
+  // PERBAIKAN: render rekursif — semua yang punya anak selalu dapat tombol ▼/▶, tidak hanya 2 tingkat
+  function renderCabang(nama){
+    let ch=ANAK[nama]||[];
+    if(ch.length===0) return '<li>• <button class="nama" onclick="bukaKotak(\''+esc(nama)+'\')">'+nama+'</button></li>';
+    let isi=ch.map(c=>renderCabang(c)).join('');
+    return '<li><button class="togel" onclick="toggle(this)">▶</button> <button class="nama" onclick="bukaKotak(\''+esc(nama)+'\')">'+nama+'</button><ul class="anak">'+isi+'</ul></li>';
+  }
+  anakBapak.forEach(a=>{ html+=renderCabang(a); });
   html+='</ul></li></ul>';
   // Ganti isi kiri, tapi pertahankan jejak di atas: jejak sudah ada di html ini, jadi ganti .kiri seluruhnya lalu kembalikan jejakUtama
   document.querySelector('.kiri').innerHTML=html;
