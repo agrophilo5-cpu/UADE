@@ -1,25 +1,116 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Silsilah Guru Jege — Pohon + Flying Page</title>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Silsilah Guru Jege</title>
 <style>
-:root{color-scheme:light} body{font-family:system-ui,Arial,sans-serif;margin:0;display:flex;min-height:100vh;background:#ffffff;color:#111111}
-.kiri{flex:1;padding:20px} .kanan{width:340px;border-left:1px solid #ddd;padding:20px;background:#fafafa;position:sticky;top:0;height:100vh;overflow:auto}
-button{font:inherit;background:#eef3ff;border:1px solid #b9c6ff;border-radius:8px;padding:6px 10px;cursor:pointer;color:#111} button:hover{background:#dbe6ff}
-ul{list-style:none;padding-left:20px;border-left:2px solid #ddd} li{margin:8px 0}
-.foto{width:100%;height:180px;background:#e5e5e5;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#555;text-align:center} .kecil{color:#555;font-size:13px}
-@media(max-width:700px){body{flex-direction:column} .kanan{width:auto;height:auto;position:static}}
+:root{color-scheme:light}
+body{font-family:system-ui,Arial,sans-serif;margin:0;display:flex;min-height:100vh;background:#fff;color:#111}
+.kiri{flex:1;padding:20px}
+.kananUtama{width:340px;border-left:1px solid #ddd;padding:20px;background:#fafafa;position:sticky;top:0;height:100vh;overflow:auto}
+.togel{background:#eef3ff;border:1px solid #b9c6ff;border-radius:8px;padding:6px 10px;cursor:pointer;color:#111;font:inherit}
+.nama{background:none;border:none;cursor:pointer;color:#111;font:inherit;font-weight:600;padding:6px 4px}
+.nama:hover{text-decoration:underline}
+ul{list-style:none;padding-left:22px;border-left:2px solid #ddd;margin:6px 0}
+li{margin:8px 0}
+.anak{display:none}.buka>.anak{display:block}
+.kecil{color:#555;font-size:13px}
+.fotoKanan{width:100%;height:200px;background:#e5e5e5;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#555;text-align:center}
+#kotak{position:fixed;left:80px;top:80px;width:340px;max-height:80vh;background:#fff;border:2px solid #111;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;z-index:99}
+#kepala{background:#111;color:#fff;padding:10px 12px;cursor:move;display:flex;justify-content:space-between;align-items:center;user-select:none}
+#kepala button{background:#fff;border:none;border-radius:6px;padding:4px 8px;cursor:pointer}
+#isi{padding:14px;overflow:auto}
+.turunan button{display:block;width:100%;text-align:left;margin:4px 0;padding:8px;border:1px solid #ddd;border-radius:8px;background:#f7f7f7;cursor:pointer}
+@media print{.no-print{display:none!important}#kotak{display:none!important}.kananUtama{position:static;height:auto}}
+@media(max-width:700px){body{flex-direction:column}.kananUtama{width:auto;height:auto;position:static}}
 </style></head><body>
-<div class="kiri"><h2>Silsilah Guru Jege — Klik Nama</h2><p class="kecil">Klik nama → di kanan muncul flying page: Foto + Nama Lengkap + Sejarah / CV. Ini aplikasi silsilah terpisah, bukan UADE.</p>
-<ul><li><button onclick="show('Guru Jege','Guru Jege','Kakek — Sumber silsilah keluarga','Lahir — , Wafat — . Dikenal sebagai Guru Jege, awal silsilah keluarga ini. Ayah dari Idris, Koraden, Museker.')">Guru Jege</button><span class='kecil'> — Kakek</span><ul>
-<li><button onclick="show('Idris','Idris','Anak Guru Jege','Anak pertama Guru Jege. Ayah dari Ponggung, Charles, Eisen.')">Idris</button><ul>
-<li><button onclick="show('Ponggung','Ponggung','Anak Idris','Anak Idris. Ayah dari Victor, Petrus, Tamba, Rudi, Eve.')">Ponggung</button><ul>
-<li><button onclick="show('Victor','Victor','Anak Ponggung','Anak Ponggung. Ayah dari Andre, Calvin, Maria.')">Victor</button><ul><li><button onclick="show('Andre','Andre','Anak Victor','Anak Victor.')">Andre</button></li><li><button onclick="show('Calvin','Calvin','Anak Victor','Anak Victor.')">Calvin</button></li><li><button onclick="show('Maria','Maria','Anak Victor','Anak Victor.')">Maria</button></li></ul></li>
-<li><button onclick="show('Petrus','Petrus','Anak Ponggung','Anak Ponggung.')">Petrus</button></li><li><button onclick="show('Tamba','Tamba','Anak Ponggung','Anak Ponggung.')">Tamba</button></li><li><button onclick="show('Rudi','Rudi','Anak Ponggung','Anak Ponggung.')">Rudi</button></li><li><button onclick="show('Eve','Eve','Anak Ponggung','Anak Ponggung.')">Eve</button></li>
+<div class="kiri"><div class="no-print" style="display:flex;gap:8px;margin-bottom:10px;"><button onclick="printPDF()" style="background:#111;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">🖨 Print ke PDF</button><button onclick="kembaliAwal()" style="background:#eef3ff;border:1px solid #b9c6ff;padding:8px 12px;border-radius:8px;cursor:pointer;">🏠 Home — Guru Jege</button></div><h2>Silsilah Guru Jege</h2>
+<ul><li class="buka"><button class="togel" onclick="toggle(this)">▼</button> <button class="nama" onclick="bukaKotak('Guru Jege')">Guru Jege (Kakek)</button><ul class="anak">
+<li><button class="togel" onclick="toggle(this)">▶</button> <button class="nama" onclick="bukaKotak('Idris')">Idris</button><ul class="anak">
+<li><button class="togel" onclick="toggle(this)">▶</button> <button class="nama" onclick="bukaKotak('Ponggung')">Ponggung</button><ul class="anak">
+<li><button class="togel" onclick="toggle(this)">▶</button> <button class="nama" onclick="bukaKotak('Victor')">Victor</button><ul class="anak"><li>• <button class="nama" onclick="bukaKotak('Andre')">Andre</button></li><li>• <button class="nama" onclick="bukaKotak('Calvin')">Calvin</button></li><li>• <button class="nama" onclick="bukaKotak('Maria')">Maria</button></li></ul></li>
+<li>• <button class="nama" onclick="bukaKotak('Petrus')">Petrus</button></li><li>• <button class="nama" onclick="bukaKotak('Tamba')">Tamba</button></li><li>• <button class="nama" onclick="bukaKotak('Rudi')">Rudi</button></li><li>• <button class="nama" onclick="bukaKotak('Eve')">Eve</button></li>
+</ul></li><li>• <button class="nama" onclick="bukaKotak('Charles')">Charles</button></li><li>• <button class="nama" onclick="bukaKotak('Eisen')">Eisen</button></li>
 </ul></li>
-<li><button onclick="show('Charles','Charles','Anak Idris','Anak Idris.')">Charles</button></li><li><button onclick="show('Eisen','Eisen','Anak Idris','Anak Idris.')">Eisen</button></li>
-</ul></li>
-<li><button onclick="show('Koraden','Koraden','Anak Guru Jege','Anak Guru Jege. Ayah dari Pricen, Liberti.')">Koraden</button><ul><li><button onclick="show('Pricen','Pricen','Anak Koraden','Anak Koraden.')">Pricen</button></li><li><button onclick="show('Liberti','Liberti','Anak Koraden','Anak Koraden.')">Liberti</button></li></ul></li>
-<li><button onclick="show('Museker','Museker','Anak Guru Jege','Anak Guru Jege. Ayah dari Mangasi, Rudolf.')">Museker</button><ul><li><button onclick="show('Mangasi','Mangasi','Anak Museker','Anak Museker.')">Mangasi</button></li><li><button onclick="show('Rudolf','Rudolf','Anak Museker','Anak Museker.')">Rudolf</button></li></ul></li>
-</ul></li></ul>
+<li><button class="togel" onclick="toggle(this)">▶</button> <button class="nama" onclick="bukaKotak('Koraden')">Koraden</button><ul class="anak"><li>• <button class="nama" onclick="bukaKotak('Pricen')">Pricen</button></li><li>• <button class="nama" onclick="bukaKotak('Liberti')">Liberti</button></li></ul></li>
+<li><button class="togel" onclick="toggle(this)">▶</button> <button class="nama" onclick="bukaKotak('Museker')">Museker</button><ul class="anak"><li>• <button class="nama" onclick="bukaKotak('Mangasi')">Mangasi</button></li><li>• <button class="nama" onclick="bukaKotak('Rudolf')">Rudolf</button></li></ul></li>
+</ul></li></ul></div>
+<div class="kananUtama">
+<div class="fotoKanan" id="fotoKiri">FOTO</div>
+<h3 id="namaKiri">Klik nama di pohon</h3>
+<p id="peranKiri" style="color:#555;">—</p>
+<p id="cvKiri">—</p>
+<div style="margin-top:14px;"><div>Catatan:</div><div id="catatanKiri" style="font-size:14px;min-height:40px;border:1px dashed #bbb;border-radius:8px;padding:8px;">— bisa diisi link atau keterangan lainnya —</div></div>
 </div>
-<div class="kanan" id="panel"><div class="foto">FOTO<br>(nanti diisi)</div><h3 id="nama">Klik nama di kiri</h3><p><b id="lengkap"></b></p><p id="cv"></p><p class="kecil">Isi flying page: Foto + Nama Lengkap + Sejarah Singkat / CV. Nanti foto dan CV diisi satu per satu.</p></div>
-<script>function show(nama,lengkap,peran,cv){document.getElementById('nama').textContent=nama;document.getElementById('lengkap').textContent=lengkap+' — '+peran;document.getElementById('cv').textContent=cv;}</script>
-</body></html>
+<div id="kotak"><div id="kepala"><span id="judulKotak">—</span><span><button onclick="kecilkan()">—</button> <button onclick="tutup()">✕</button></span></div><div id="isi"></div></div>
+<script>
+function toggle(btn){let li=btn.closest('li');li.classList.toggle('buka');btn.textContent=li.classList.contains('buka')?'▼':'▶';}
+let ANAK={"Guru Jege":["Idris","Koraden","Museker"],"Idris":["Ponggung","Charles","Eisen"],"Koraden":["Pricen","Liberti"],"Museker":["Mangasi","Rudolf"],"Ponggung":["Victor","Petrus","Tamba","Rudi","Eve"],"Victor":["Andre","Calvin","Maria"],"Charles":[],"Eisen":[],"Pricen":[],"Liberti":[],"Mangasi":[],"Rudolf":[],"Petrus":[],"Tamba":[],"Rudi":[],"Eve":[],"Andre":[],"Calvin":[],"Maria":[]};
+let INFO={"Guru Jege":"Kakek — Sumber silsilah","Idris":"Anak Guru Jege","Koraden":"Anak Guru Jege","Museker":"Anak Guru Jege","Ponggung":"Anak Idris","Victor":"Anak Ponggung","Charles":"Anak Idris","Eisen":"Anak Idris","Pricen":"Anak Koraden","Liberti":"Anak Koraden","Mangasi":"Anak Museker","Rudolf":"Anak Museker","Petrus":"Anak Ponggung","Tamba":"Anak Ponggung","Rudi":"Anak Ponggung","Eve":"Anak Ponggung","Andre":"Anak Victor","Calvin":"Anak Victor","Maria":"Anak Victor"};
+let RIWAYAT=[];
+function semuaTurunan(nama){let out=[];let stack=[...(ANAK[nama]||[])];while(stack.length){let x=stack.shift();out.push(x);stack.push(...(ANAK[x]||[]));}return out;}
+function bukaKotak(nama,dariDalam=false){
+if(!dariDalam){RIWAYAT=[nama];}
+let k=document.getElementById('kotak');k.style.display='flex';
+document.getElementById('judulKotak').textContent=nama;
+let turunan=semuaTurunan(nama);
+let crumb=RIWAYAT.map((r,i)=> i===RIWAYAT.length-1 ? '<b>'+r+'</b>' : '<a href="#" onclick="lompat('+i+');return false;">'+r+'</a>').join(' > ');
+let html='<p>'+crumb+'</p><div class="turunan">';
+if(turunan.length===0) html+='<p>Tidak punya turunan.</p>';
+turunan.forEach(t=>{html+='<button onclick="masuk(\''+t+'\')">'+t+'</button>';});
+html+='</div>';
+document.getElementById('isi').innerHTML=html;document.getElementById('isi').scrollTop=0;
+document.getElementById('namaKiri').textContent=nama;
+document.getElementById('peranKiri').textContent=INFO[nama];
+document.getElementById('cvKiri').textContent=INFO[nama]+' | Turunan: '+turunan.length+' orang.';
+if(nama==='Idris'){document.getElementById('fotoKiri').innerHTML='<img src="data:image/png;base64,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dOn777//0Ucf3Xzzzffdd19RFGvXrv3qq6+Kovjggw/OP//8aYfVn/POO++8++67T506derUqVdeeeXXX38timLm0xZFsX///q+//vrJJ5+sfeG+fftuu+221n+72vH133fapzAIBKuTpqamnnjiifqnGzZsuOOOO7Zt2zY5OblixYodO3b89ttvBw4cOHDgQFEU+/btqx28YcOG+++/f9phBw8eLIpi/fr1Gzdu3LJly+nTp2+44Ybnnntu27Ztsz7twYMHz5w5MzQ0tG7dusOHD9fPoa3fDgacJWEXPfzww7t3756cnCyKYnJycvfu3Y888khbhz344INvvvnm6dOni6L47LPPfvrpp+Hh4SbH79mzZ/PmzR05KxhAgtVFl1122dGjR+ufHj169PLLL2/rsCuuuKLxl3bs2DE1NdXk+EOHDhVFcd111y3+rGAAWRJ20vDw8M6dO2sfv/zyy9N+dcmSJefOnZv3SRoPGxoaauv44n+TrFq5WlH/8saTr33a4jNAz7goO2naHtb333+/evXqI0eO1D5dvXr1d999N/Ormhx2/Pjxq6666ptvvimKYsmSJc8+++yLL77Y/GkPHz78zz//NJlkzfXl005+3759bf/5ocssCbvorbfe2rp16/Lly4uiWLFixZYtW/bu3dvWYR9++OFjjz22dOnSoihuvfXW2gfzPm3znawWzwoGkBlWF33++ecXXXTRzp07//7779oNBF988UVbh+3fv3/VqlV79uz5448/Tpw48eqrr7bytF9++eXU1FStbgs+KxhA/k13IIYlIRBDsIAYggXEECwghmABMQQLiCFYQAzBAmIIFhBDsIAYggXEECwghmABMQQLiCFYQAzBAmIIFhBDsIAYggXE+A+BZVOxqp2sFgAAAABJRU5ErkJggg==" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">';} else {document.getElementById('fotoKiri').textContent='FOTO '+nama;}
+document.getElementById('catatanKiri').textContent='— bisa diisi link atau keterangan lainnya untuk '+nama+' —';
+}
+function masuk(nama){RIWAYAT.push(nama);bukaKotak(nama,true); if((ANAK[nama]||[]).length===0){tampilkanSilsilahBapak(nama);}}
+function lompat(i){RIWAYAT=RIWAYAT.slice(0,i+1);bukaKotak(RIWAYAT[RIWAYAT.length-1],true);}
+function cariBapak(namaAnak){for(let k in ANAK){if((ANAK[k]||[]).includes(namaAnak)) return k;} return null;}
+function tampilkanSilsilahBapak(namaAnak){
+  let bapak=cariBapak(namaAnak);
+  if(!bapak) return;
+  // Main page kiri jadi silsilah bapak
+  let anakBapak=ANAK[bapak]||[];
+  let html='<h2>Silsilah '+bapak+'</h2><p class="kecil">Halaman utama sekarang silsilah Bapak dari '+namaAnak+' — siap print ke PDF tanpa kotak terbang.</p><div class="no-print" style="display:flex;gap:8px;margin-bottom:10px;"><button onclick="printPDF()" style="background:#111;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">🖨 Print ke PDF</button><button onclick="kembaliAwal()" style="background:#eef3ff;border:1px solid #b9c6ff;padding:8px 12px;border-radius:8px;cursor:pointer;">🏠 Home — Guru Jege</button></div><p class="kecil"></p>';
+  html+='<ul><li class="buka"><button class="togel" onclick="toggle(this)">▼</button> <button class="nama" onclick="bukaKotak(\''+bapak+'\')">'+bapak+'</button><ul class="anak">';
+  anakBapak.forEach(a=>{
+    let cucu=ANAK[a]||[];
+    if(cucu.length>0){
+      html+='<li><button class="togel" onclick="toggle(this)">▶</button> <button class="nama" onclick="bukaKotak(\''+a+'\')">'+a+'</button><ul class="anak">';
+      cucu.forEach(c=>{html+='<li>• <button class="nama" onclick="bukaKotak(\''+c+'\')">'+c+'</button></li>';});
+      html+='</ul></li>';
+    } else {
+      html+='<li>• <button class="nama" onclick="bukaKotak(\''+a+'\')">'+a+'</button></li>';
+    }
+  });
+  html+='</ul></li></ul>';
+  // Replace kiri content: kiri div is first .kiri, keep its content replaced
+  document.querySelector('.kiri').innerHTML=html;
+  // Right panel jadi bapak
+  document.getElementById('namaKiri').textContent=bapak;
+  document.getElementById('peranKiri').textContent=INFO[bapak];
+  document.getElementById('cvKiri').textContent=INFO[bapak]+' | Anak: '+(ANAK[bapak]||[]).join(', ');
+  document.getElementById('fotoKiri').textContent='FOTO '+bapak;
+  document.getElementById('catatanKiri').textContent='— bisa diisi link atau keterangan lainnya untuk '+bapak+' —';
+}
+function kembaliAwal(){location.reload();}
+function printPDF(){
+  let judul=document.getElementById('namaKiri').textContent||'Silsilah';
+  let peran=document.getElementById('peranKiri').textContent||'';
+  let cv=document.getElementById('cvKiri').textContent||'';
+  let catatan=document.getElementById('catatanKiri').textContent||'';
+  let kiriHTML=document.querySelector('.kiri').innerHTML;
+  // Buang tombol-tombol dari hasil print
+  let tmp=document.createElement('div'); tmp.innerHTML=kiriHTML;
+  tmp.querySelectorAll('.no-print').forEach(e=>e.remove());
+  tmp.querySelectorAll('button.togel').forEach(e=>e.remove());
+  let w=window.open('','_blank');
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Print - '+judul+'</title><style>body{font-family:system-ui,Arial,sans-serif;padding:20px;color:#111}ul{list-style:none;padding-left:20px;border-left:2px solid #ddd}li{margin:6px 0}button{border:none;background:none;font:inherit;font-weight:600;padding:0}.foto{border:1px solid #ddd;padding:10px;border-radius:10px;margin-bottom:10px}</style></head><body><h1>'+judul+'</h1><div class="foto">FOTO '+judul+'</div><p>'+peran+'</p><p>'+cv+'</p>'+tmp.innerHTML+'<hr><p><b>Catatan:</b> '+catatan+'</p><script>window.onload=function(){window.print();}<\/script></body></html>');
+  w.document.close();
+}
+function tutup(){document.getElementById('kotak').style.display='none';}
+function kecilkan(){let isi=document.getElementById('isi');isi.style.display=isi.style.display==='none'?'block':'none';}
+let kotak=document.getElementById('kotak'),kepala=document.getElementById('kepala'),dx=0,dy=0,drag=false;
+kepala.addEventListener('mousedown',e=>{drag=true;dx=e.clientX-kotak.offsetLeft;dy=e.clientY-kotak.offsetTop;});
+document.addEventListener('mousemove',e=>{if(!drag)return;kotak.style.left=(e.clientX-dx)+'px';kotak.style.top=(e.clientY-dy)+'px';});
+document.addEventListener('mouseup',()=>drag=false);
+</script></body></html>
