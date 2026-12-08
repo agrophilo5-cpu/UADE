@@ -175,6 +175,923 @@
       "peran": "Keturunan Tuan Sorbadibanua",
       "foto": "",
       "catatan": ""
+    },
+    {
+      "nama": "Pangulu Ponggok Naiborngin",
+      "bapak": "Raja Sipaettua",
+      "peran": "Anak Raja Sipaettua",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Sipartano Naiborngin",
+      "bapak": "Raja Sipaettua",
+      "peran": "Anak Raja Sipaettua",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ompu Raja Laguboti (Pardungdang)",
+      "bapak": "Raja Sipaettua",
+      "peran": "Anak Raja Sipaettua",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Hutahaean",
+      "bapak": "Pangulu Ponggok Naiborngin",
+      "peran": "Anak Pangulu Ponggok Naiborngin",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Aruan",
+      "bapak": "Pangulu Ponggok Naiborngin",
+      "peran": "Anak Pangulu Ponggok Naiborngin",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Hutajulu",
+      "bapak": "Pangulu Ponggok Naiborngin",
+      "peran": "Anak Pangulu Ponggok Naiborngin",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Sibarani",
+      "bapak": "Sipartano Naiborngin",
+      "peran": "Anak Sipartano Naiborngin",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Sibuea",
+      "bapak": "Sipartano Naiborngin",
+      "peran": "Anak Sipartano Naiborngin",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Pangaribuan",
+      "bapak": "Ompu Raja Laguboti (Pardungdang)",
+      "peran": "Anak Ompu Raja Laguboti (Pardungdang)",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Hutapea",
+      "bapak": "Ompu Raja Laguboti (Pardungdang)",
+      "peran": "Anak Ompu Raja Laguboti (Pardungdang)",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Pamona Aek",
+      "bapak": "Hutajulu",
+      "peran": "Anak Hutajulu",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Pamokkak",
+      "bapak": "Hutajulu",
+      "peran": "Anak Hutajulu",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Bona Ni Aek Pun Ihur Ni Babi",
+      "bapak": "Pamona Aek",
+      "peran": "Anak Pamona Aek",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Tinggir Ni Pasir",
+      "bapak": "Pamona Aek",
+      "peran": "Anak Pamona Aek",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Puraja Bonan Dolok",
+      "bapak": "Tinggir Ni Pasir",
+      "peran": "Anak Tinggir Ni Pasir",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Puraja Banualuhu",
+      "bapak": "Tinggir Ni Pasir",
+      "peran": "Anak Tinggir Ni Pasir",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Si Barut",
+      "bapak": "Puraja Bonan Dolok",
+      "peran": "Anak Puraja Bonan Dolok",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Pu Buntur Banua",
+      "bapak": "Puraja Bonan Dolok",
+      "peran": "Anak Puraja Bonan Dolok",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Toga Manunggal",
+      "bapak": "Puraja Bonan Dolok",
+      "peran": "Anak Puraja Bonan Dolok",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Sigiring",
+      "bapak": "Raja Si Barut",
+      "peran": "Anak Raja Si Barut",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Balelung",
+      "bapak": "Raja Si Barut",
+      "peran": "Anak Raja Si Barut",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Partambus",
+      "bapak": "Raja Balelung",
+      "peran": "Anak Raja Balelung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Hasoga",
+      "bapak": "Raja Balelung",
+      "peran": "Anak Raja Balelung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Putuan Raja Madiri",
+      "bapak": "Partambus",
+      "peran": "Anak Partambus",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Guru Mangatur",
+      "bapak": "Partambus",
+      "peran": "Anak Partambus",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Punjobi",
+      "bapak": "Partambus",
+      "peran": "Anak Partambus",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Putuan Jojor",
+      "bapak": "Putuan Raja Madiri",
+      "peran": "Anak Putuan Raja Madiri",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Putuan Lahan",
+      "bapak": "Putuan Raja Madiri",
+      "peran": "Anak Putuan Raja Madiri",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Pulintong",
+      "bapak": "Putuan Lahan",
+      "peran": "Anak Putuan Lahan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Punsodungdungon",
+      "bapak": "Pulintong",
+      "peran": "Anak Pulintong",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Pusaga",
+      "bapak": "Punsodungdungon",
+      "peran": "Anak Punsodungdungon",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Punsapar",
+      "bapak": "Punsodungdungon",
+      "peran": "Anak Punsodungdungon",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Sodungdungon",
+      "bapak": "Pusaga",
+      "peran": "Anak Pusaga",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "A. Saga",
+      "bapak": "Pusaga",
+      "peran": "Anak Pusaga",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "A. Lahan",
+      "bapak": "Pusaga",
+      "peran": "Anak Pusaga",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Panjang",
+      "bapak": "Pusaga",
+      "peran": "Anak Pusaga",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Anto",
+      "bapak": "Pusaga",
+      "peran": "Anak Pusaga",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ompu Silonggak",
+      "bapak": "Punsapar",
+      "peran": "Anak Punsapar",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Longgak",
+      "bapak": "Ompu Silonggak",
+      "peran": "Anak Ompu Silonggak",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Landam",
+      "bapak": "Ompu Silonggak",
+      "peran": "Anak Ompu Silonggak",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Sangapan",
+      "bapak": "Longgak",
+      "peran": "Anak Longgak",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Amir",
+      "bapak": "Longgak",
+      "peran": "Anak Longgak",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Kris",
+      "bapak": "Longgak",
+      "peran": "Anak Longgak",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "O. Tombang",
+      "bapak": "A. Saga",
+      "peran": "Anak A. Saga",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "A. Silo",
+      "bapak": "A. Saga",
+      "peran": "Anak A. Saga",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "A. Tombang",
+      "bapak": "O. Tombang",
+      "peran": "Anak O. Tombang",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Hermanus",
+      "bapak": "O. Tombang",
+      "peran": "Anak O. Tombang",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "A. Sulaeman",
+      "bapak": "A. Lahan",
+      "peran": "Anak A. Lahan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Lahan (Anak A. Lahan)",
+      "bapak": "A. Lahan",
+      "peran": "Anak A. Lahan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Sulaeman",
+      "bapak": "A. Sulaeman",
+      "peran": "Anak A. Sulaeman",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Madiri",
+      "bapak": "Putuan Jojor",
+      "peran": "Anak Putuan Jojor",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Parbinin",
+      "bapak": "Raja Madiri",
+      "peran": "Anak Raja Madiri",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Galung",
+      "bapak": "Raja Parbinin",
+      "peran": "Anak Raja Parbinin",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Janggar Batu",
+      "bapak": "Raja Parbinin",
+      "peran": "Anak Raja Parbinin",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ompu Sigara Bosi",
+      "bapak": "Raja Galung",
+      "peran": "Anak Raja Galung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ompu Simanittang",
+      "bapak": "Raja Galung",
+      "peran": "Anak Raja Galung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Guru Jege",
+      "bapak": "Raja Galung",
+      "peran": "Anak Raja Galung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "A. Garabosi",
+      "bapak": "Ompu Sigara Bosi",
+      "peran": "Anak Ompu Sigara Bosi",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Nalintang tu Siagian",
+      "bapak": "A. Garabosi",
+      "peran": "Anak A. Garabosi",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Naibatuan tu Siagian",
+      "bapak": "A. Garabosi",
+      "peran": "Anak A. Garabosi",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Naipongatan tu Hutapea",
+      "bapak": "A. Garabosi",
+      "peran": "Anak A. Garabosi",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Naisaida tu Tambunan",
+      "bapak": "A. Garabosi",
+      "peran": "Anak A. Garabosi",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Nairamlas tu Simanjuntak",
+      "bapak": "A. Garabosi",
+      "peran": "Anak A. Garabosi",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Miaksa",
+      "bapak": "Ompu Simanittang",
+      "peran": "Anak Ompu Simanittang",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Jojor (Anak Ompu Simanittang)",
+      "bapak": "Ompu Simanittang",
+      "peran": "Anak Ompu Simanittang",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "A. Jonar",
+      "bapak": "Miaksa",
+      "peran": "Anak Miaksa",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Sabidan",
+      "bapak": "Miaksa",
+      "peran": "Anak Miaksa",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Maruahal",
+      "bapak": "Miaksa",
+      "peran": "Anak Miaksa",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Baktiar",
+      "bapak": "A. Jonar",
+      "peran": "Anak A. Jonar",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Guru Jansen",
+      "bapak": "A. Jonar",
+      "peran": "Anak A. Jonar",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Badu",
+      "bapak": "A. Jonar",
+      "peran": "Anak A. Jonar",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Manahara",
+      "bapak": "A. Jonar",
+      "peran": "Anak A. Jonar",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Tunggul",
+      "bapak": "Sabidan",
+      "peran": "Anak Sabidan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Bernad",
+      "bapak": "Sabidan",
+      "peran": "Anak Sabidan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Monang",
+      "bapak": "Sabidan",
+      "peran": "Anak Sabidan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Idris",
+      "bapak": "Guru Jege",
+      "peran": "Anak Guru Jege",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Koraden",
+      "bapak": "Guru Jege",
+      "peran": "Anak Guru Jege",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Museker",
+      "bapak": "Guru Jege",
+      "peran": "Anak Guru Jege",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ompu Sondang tu Hutapea",
+      "bapak": "Guru Jege",
+      "peran": "Anak Guru Jege",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Tialam tu Hutapea",
+      "bapak": "Guru Jege",
+      "peran": "Anak Guru Jege",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ponggung",
+      "bapak": "Idris",
+      "peran": "Anak Idris",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Charles",
+      "bapak": "Idris",
+      "peran": "Anak Idris",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Jupiter",
+      "bapak": "Idris",
+      "peran": "Anak Idris",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Eisen",
+      "bapak": "Idris",
+      "peran": "Anak Idris",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Mosley",
+      "bapak": "Idris",
+      "peran": "Anak Idris",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Jerry",
+      "bapak": "Idris",
+      "peran": "Anak Idris",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Frikles",
+      "bapak": "Idris",
+      "peran": "Anak Idris",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Bp Okta",
+      "bapak": "Idris",
+      "peran": "Anak Idris",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Appier San",
+      "bapak": "Idris",
+      "peran": "Anak Idris",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Appierman",
+      "bapak": "Idris",
+      "peran": "Anak Idris",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Victor",
+      "bapak": "Ponggung",
+      "peran": "Anak Ponggung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Petrus",
+      "bapak": "Ponggung",
+      "peran": "Anak Ponggung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Tamba",
+      "bapak": "Ponggung",
+      "peran": "Anak Ponggung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Rudi",
+      "bapak": "Ponggung",
+      "peran": "Anak Ponggung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Eva tu Hutauruk",
+      "bapak": "Ponggung",
+      "peran": "Anak Ponggung",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Andreas",
+      "bapak": "Victor",
+      "peran": "Anak Victor",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Calvin Farel",
+      "bapak": "Victor",
+      "peran": "Anak Victor",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Maria Putri Angelica",
+      "bapak": "Victor",
+      "peran": "Anak Victor",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Josua",
+      "bapak": "Petrus",
+      "peran": "Anak Petrus",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Adik Jos",
+      "bapak": "Petrus",
+      "peran": "Anak Petrus",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Alloy",
+      "bapak": "Rudi",
+      "peran": "Anak Rudi",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Delvi",
+      "bapak": "Rudi",
+      "peran": "Anak Rudi",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Tuan Lasang",
+      "bapak": "Guru Mangatur",
+      "peran": "Anak Guru Mangatur",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ompu Jalolo",
+      "bapak": "Tuan Lasang",
+      "peran": "Anak Tuan Lasang",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ompu Jagiro",
+      "bapak": "Tuan Lasang",
+      "peran": "Anak Tuan Lasang",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ompu Biakna",
+      "bapak": "Ompu Jalolo",
+      "peran": "Anak Ompu Jalolo",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ompu Pinggan",
+      "bapak": "Ompu Biakna",
+      "peran": "Anak Ompu Biakna",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ama Ngombar",
+      "bapak": "Ompu Pinggan",
+      "peran": "Anak Ompu Pinggan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ama Laube",
+      "bapak": "Ompu Pinggan",
+      "peran": "Anak Ompu Pinggan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ompu Bane",
+      "bapak": "Ompu Pinggan",
+      "peran": "Anak Ompu Pinggan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ompu Toga Simbolon",
+      "bapak": "Ompu Bane",
+      "peran": "Anak Ompu Bane",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ompu Togar",
+      "bapak": "Ompu Bane",
+      "peran": "Anak Ompu Bane",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ampanabil",
+      "bapak": "Ompu Bane",
+      "peran": "Anak Ompu Bane",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "A. Assimun",
+      "bapak": "Ompu Bane",
+      "peran": "Anak Ompu Bane",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "A. Lahi",
+      "bapak": "Ompu Bane",
+      "peran": "Anak Ompu Bane",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ompu Jairing",
+      "bapak": "Ampanabil",
+      "peran": "Anak Ampanabil",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "O. Anto",
+      "bapak": "Ompu Jairing",
+      "peran": "Anak Ompu Jairing",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Jairing",
+      "bapak": "Ompu Jairing",
+      "peran": "Anak Ompu Jairing",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "O. Saut",
+      "bapak": "Ompu Jairing",
+      "peran": "Anak Ompu Jairing",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "O. Husor",
+      "bapak": "Ompu Jairing",
+      "peran": "Anak Ompu Jairing",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ama Saut",
+      "bapak": "O. Saut",
+      "peran": "Anak O. Saut",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ama Partomuan",
+      "bapak": "O. Saut",
+      "peran": "Anak O. Saut",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ama Martua",
+      "bapak": "O. Saut",
+      "peran": "Anak O. Saut",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Ama Lisbeth",
+      "bapak": "O. Saut",
+      "peran": "Anak O. Saut",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Bidian",
+      "bapak": "O. Saut",
+      "peran": "Anak O. Saut",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Partomuan",
+      "bapak": "Ama Partomuan",
+      "peran": "Anak Ama Partomuan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Sahat",
+      "bapak": "Ama Partomuan",
+      "peran": "Anak Ama Partomuan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Richat",
+      "bapak": "Ama Partomuan",
+      "peran": "Anak Ama Partomuan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Herikson",
+      "bapak": "Ama Partomuan",
+      "peran": "Anak Ama Partomuan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Jekson",
+      "bapak": "Ama Partomuan",
+      "peran": "Anak Ama Partomuan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Bosli",
+      "bapak": "Ama Partomuan",
+      "peran": "Anak Ama Partomuan",
+      "foto": "",
+      "catatan": ""
     }
   ]
 }
