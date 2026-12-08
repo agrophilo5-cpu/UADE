@@ -1,0 +1,180 @@
+{
+  "judul": "Tarombo Siraja Batak",
+  "orang": [
+    {
+      "nama": "Siraja Batak",
+      "bapak": null,
+      "peran": "Leluhur utama — Sumber silsilah Batak",
+      "foto": "",
+      "catatan": "Diperkirakan hidup sekitar abad ke-13 di Pusuk Buhit, Sianjur Mulamula."
+    },
+    {
+      "nama": "Guru Tatea Bulan",
+      "bapak": "Siraja Batak",
+      "peran": "Anak Siraja Batak",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Isumbaon",
+      "bapak": "Siraja Batak",
+      "peran": "Anak Siraja Batak",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Biakbiak (Raja Uti)",
+      "bapak": "Guru Tatea Bulan",
+      "peran": "Anak Guru Tatea Bulan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Tuan Saribu Raja",
+      "bapak": "Guru Tatea Bulan",
+      "peran": "Anak Guru Tatea Bulan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Limbong Mulana",
+      "bapak": "Guru Tatea Bulan",
+      "peran": "Anak Guru Tatea Bulan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Sagala Raja",
+      "bapak": "Guru Tatea Bulan",
+      "peran": "Anak Guru Tatea Bulan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Silau Raja",
+      "bapak": "Guru Tatea Bulan",
+      "peran": "Anak Guru Tatea Bulan",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Tuan Sorimangaraja",
+      "bapak": "Raja Isumbaon",
+      "peran": "Keturunan Raja Isumbaon",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Asiasi",
+      "bapak": "Raja Isumbaon",
+      "peran": "Keturunan Raja Isumbaon",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Sangkar Somalindang",
+      "bapak": "Raja Isumbaon",
+      "peran": "Keturunan Raja Isumbaon",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Siraja Lontung",
+      "bapak": "Tuan Saribu Raja",
+      "peran": "Keturunan Tuan Saribu Raja",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Siraja Borbor",
+      "bapak": "Limbong Mulana",
+      "peran": "Keturunan Limbong Mulana",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Galeman",
+      "bapak": "Sagala Raja",
+      "peran": "Keturunan Sagala Raja",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Tuan Sorbadijulu (Nai Ambaton)",
+      "bapak": "Tuan Sorimangaraja",
+      "peran": "Keturunan Tuan Sorimangaraja",
+      "foto": "",
+      "catatan": "Datu Sindar Mataniari"
+    },
+    {
+      "nama": "Tuan Sorbadijae (Nai Rasaon)",
+      "bapak": "Tuan Sorimangaraja",
+      "peran": "Keturunan Tuan Sorimangaraja",
+      "foto": "",
+      "catatan": "Datu Pejel"
+    },
+    {
+      "nama": "Tuan Sorbadibanua (Nai Suanon)",
+      "bapak": "Tuan Sorimangaraja",
+      "peran": "Keturunan Tuan Sorimangaraja",
+      "foto": "",
+      "catatan": "Datu Sindar Matanibulan"
+    },
+    {
+      "nama": "Raja Sibagot ni Pohan",
+      "bapak": "Tuan Sorbadijulu (Nai Ambaton)",
+      "peran": "Keturunan Tuan Sorbadijulu",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Sipaettua",
+      "bapak": "Tuan Sorbadijae (Nai Rasaon)",
+      "peran": "Keturunan Tuan Sorbadijae",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Silahisabungan",
+      "bapak": "Tuan Sorbadibanua (Nai Suanon)",
+      "peran": "Keturunan Tuan Sorbadibanua",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Siraja Oloan",
+      "bapak": "Tuan Sorbadibanua (Nai Suanon)",
+      "peran": "Keturunan Tuan Sorbadibanua",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Hutalima",
+      "bapak": "Tuan Sorbadibanua (Nai Suanon)",
+      "peran": "Keturunan Tuan Sorbadibanua",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Sumba",
+      "bapak": "Tuan Sorbadibanua (Nai Suanon)",
+      "peran": "Keturunan Tuan Sorbadibanua",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Sobu",
+      "bapak": "Tuan Sorbadibanua (Nai Suanon)",
+      "peran": "Keturunan Tuan Sorbadibanua",
+      "foto": "",
+      "catatan": ""
+    },
+    {
+      "nama": "Raja Naipospos",
+      "bapak": "Tuan Sorbadibanua (Nai Suanon)",
+      "peran": "Keturunan Tuan Sorbadibanua",
+      "foto": "",
+      "catatan": ""
+    }
+  ]
+}
