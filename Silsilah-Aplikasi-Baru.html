@@ -20,7 +20,7 @@ li{margin:8px 0}
 @media print{.no-print{display:none!important}#kotak{display:none!important}.kananUtama{position:static;height:auto}}
 @media(max-width:700px){body{flex-direction:column}.kananUtama{width:auto;height:auto;position:static}}
 </style></head><body>
-<div class="kiri"><div id="jejakUtama" style="font-size:14px;color:#555;margin-bottom:8px;">Jejak: <b>Guru Jege</b></div><div class="no-print" style="display:flex;gap:8px;margin-bottom:10px;"><button onclick="printPDF()" style="background:#111;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">🖨 Print ke PDF</button><button onclick="kembaliAwal()" style="background:#eef3ff;border:1px solid #b9c6ff;padding:8px 12px;border-radius:8px;cursor:pointer;">🏠 Home — Guru Jege</button></div><h2>Silsilah Guru Jege</h2>
+<div class="kiri"><div id="jejakUtama" style="font-size:14px;color:#555;margin-bottom:8px;">Jejak: <b>Guru Jege</b></div><div class="no-print" style="display:flex;gap:8px;margin-bottom:10px;"><button onclick="printPDF()" style="background:#111;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">🖨 Print ke PDF</button></div><h2>Silsilah Guru Jege</h2>
 <ul><li class="buka"><button class="togel" onclick="toggle(this)">▼</button> <button class="nama" onclick="bukaKotak('Guru Jege')">Guru Jege (Kakek)</button><ul class="anak">
 <li><button class="togel" onclick="toggle(this)">▶</button> <button class="nama" onclick="bukaKotak('Idris')">Idris</button><ul class="anak">
 <li><button class="togel" onclick="toggle(this)">▶</button> <button class="nama" onclick="bukaKotak('Ponggung')">Ponggung</button><ul class="anak">
@@ -40,7 +40,18 @@ li{margin:8px 0}
 </div>
 <div id="kotak"><div id="kepala"><span id="judulKotak">—</span><span><button onclick="kecilkan()">—</button> <button onclick="tutup()">✕</button></span></div><div id="isi"></div></div>
 <script>
-function toggle(btn){let li=btn.closest('li');li.classList.toggle('buka');btn.textContent=li.classList.contains('buka')?'▼':'▶';}
+function toggle(btn){
+  let li=btn.closest('li'); li.classList.toggle('buka'); let buka=li.classList.contains('buka'); btn.textContent=buka?'▼':'▶';
+  try{
+    let nb=li.querySelector(':scope > button.nama'); let nama=nb ? nb.textContent.replace(' (Kakek)','').trim() : '';
+    if(nama){
+      if(!buka){ nama=cariBapak(nama) || 'Guru Jege'; }
+      let path=[]; let c=nama; while(c){ path.unshift(c); c=cariBapak(c); }
+      let ju=document.getElementById('jejakUtama');
+      if(ju){ ju.innerHTML='Jejak: '+path.map((j,i)=> i===path.length-1 ? '<b>'+j+'</b>' : '<a href="#" onclick="klikJejak(\''+j+'\');return false;">'+j+'</a>').join(' > '); }
+    }
+  }catch(e){}
+}
 let ANAK={"Guru Jege":["Idris","Koraden","Museker"],"Idris":["Ponggung","Charles","Eisen"],"Koraden":["Pricen","Liberti"],"Museker":["Mangasi","Rudolf"],"Ponggung":["Victor","Petrus","Tamba","Rudi","Eve"],"Victor":["Andre","Calvin","Maria"],"Charles":[],"Eisen":[],"Pricen":[],"Liberti":[],"Mangasi":[],"Rudolf":[],"Petrus":[],"Tamba":[],"Rudi":[],"Eve":[],"Andre":[],"Calvin":[],"Maria":[]};
 let INFO={"Guru Jege":"Kakek — Sumber silsilah","Idris":"Anak Guru Jege","Koraden":"Anak Guru Jege","Museker":"Anak Guru Jege","Ponggung":"Anak Idris","Victor":"Anak Ponggung","Charles":"Anak Idris","Eisen":"Anak Idris","Pricen":"Anak Koraden","Liberti":"Anak Koraden","Mangasi":"Anak Museker","Rudolf":"Anak Museker","Petrus":"Anak Ponggung","Tamba":"Anak Ponggung","Rudi":"Anak Ponggung","Eve":"Anak Ponggung","Andre":"Anak Victor","Calvin":"Anak Victor","Maria":"Anak Victor"};
 let RIWAYAT=[];
@@ -57,11 +68,17 @@ turunan.forEach(t=>{html+='<button onclick="masuk(\''+t+'\')">'+t+'</button>';})
 html+='</div>';
 document.getElementById('isi').innerHTML=html;document.getElementById('isi').scrollTop=0;
 document.getElementById('namaKiri').textContent=nama;
+  try{
+    let path=[]; let c=nama; while(c){ path.unshift(c); c=cariBapak(c); }
+    let ju=document.getElementById('jejakUtama');
+    if(ju){ ju.innerHTML='Jejak: '+path.map((j,i)=> i===path.length-1 ? '<b>'+j+'</b>' : '<a href="#" onclick="klikJejak(\''+j+'\');return false;">'+j+'</a>').join(' > '); }
+  }catch(e){}
 document.getElementById('peranKiri').textContent=INFO[nama];
 document.getElementById('cvKiri').textContent=INFO[nama]+' | Turunan: '+turunan.length+' orang.';
 if(nama==='Idris'){document.getElementById('fotoKiri').innerHTML='FOTO IDRIS — contoh';} else {document.getElementById('fotoKiri').textContent='FOTO '+nama;}
 document.getElementById('catatanKiri').textContent='— bisa diisi link atau keterangan lainnya untuk '+nama+' —';
 }
+function klikJejak(nama){ if(nama==='Guru Jege'){ kembaliAwal(); } else { bukaKotak(nama); } }
 function masuk(nama){RIWAYAT.push(nama);bukaKotak(nama,true); if((ANAK[nama]||[]).length===0){tampilkanSilsilahBapak(nama);}}
 function lompat(i){RIWAYAT=RIWAYAT.slice(0,i+1);bukaKotak(RIWAYAT[RIWAYAT.length-1],true);}
 function cariBapak(namaAnak){for(let k in ANAK){if((ANAK[k]||[]).includes(namaAnak)) return k;} return null;}
@@ -69,10 +86,9 @@ function tampilkanSilsilahBapak(namaAnak){
   let bapak=cariBapak(namaAnak);
   if(!bapak) return;
   let anakBapak=ANAK[bapak]||[];
-  // Hitung jejak dari Guru Jege sampai bapak, misal Guru Jege > Idris > Ponggung > Victor
   let jejak=[]; let cur=bapak; while(cur){ jejak.unshift(cur); cur=cariBapak(cur); }
   let jejakHTML='Jejak: '+jejak.map((j,i)=> i===jejak.length-1 ? '<b>'+j+'</b>' : '<a href="#" onclick="kembaliAwal();return false;">'+j+'</a>').join(' > ');
-  let html='<div id="jejakUtama" style="font-size:14px;color:#555;margin-bottom:8px;">'+jejakHTML+'</div><h2>Silsilah '+bapak+'</h2><p class="kecil">Halaman utama sekarang silsilah Bapak dari '+namaAnak+' — siap print ke PDF tanpa kotak terbang.</p><div class="no-print" style="display:flex;gap:8px;margin-bottom:10px;"><button onclick="printPDF()" style="background:#111;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">🖨 Print ke PDF</button><button onclick="kembaliAwal()" style="background:#eef3ff;border:1px solid #b9c6ff;padding:8px 12px;border-radius:8px;cursor:pointer;">🏠 Home — Guru Jege</button></div><p class="kecil"></p>';
+  let html='<div id="jejakUtama" style="font-size:14px;color:#555;margin-bottom:8px;">'+jejakHTML+'</div><h2>Silsilah '+bapak+'</h2><p class="kecil">Halaman utama sekarang silsilah Bapak dari '+namaAnak+' — siap print ke PDF tanpa kotak terbang.</p><div class="no-print" style="display:flex;gap:8px;margin-bottom:10px;"><button onclick="printPDF()" style="background:#111;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">🖨 Print ke PDF</button></div><p class="kecil"></p>';
   html+='<ul><li class="buka"><button class="togel" onclick="toggle(this)">▼</button> <button class="nama" onclick="bukaKotak(\''+bapak+'\')">'+bapak+'</button><ul class="anak">';
   anakBapak.forEach(a=>{
     let cucu=ANAK[a]||[];
